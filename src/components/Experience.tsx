@@ -2,10 +2,13 @@ import { experience, leadership } from "@/content/profile";
 import { Reveal } from "./Reveal";
 
 export function Experience() {
+  const main = experience.filter((e) => e.highlight);
+  const earlier = experience.filter((e) => !e.highlight);
   return (
     <div className="mt-12 grid gap-12 lg:grid-cols-[1.6fr_1fr]">
+      <div>
       <ol className="relative border-l border-line pl-8">
-        {experience.map((job, i) => (
+        {main.map((job, i) => (
           <Reveal key={job.org} delay={i * 0.05} className="relative pb-12 last:pb-0">
             <li className="list-none">
               <span
@@ -33,6 +36,27 @@ export function Experience() {
           </Reveal>
         ))}
       </ol>
+
+      {earlier.length > 0 && (
+        <Reveal className="mt-12">
+          <h3 className="font-display text-xl font-bold tracking-tight">Earlier experience</h3>
+          <ul className="mt-4 divide-y divide-line rounded-2xl border border-line bg-card">
+            {earlier.map((job) => (
+              <li key={job.org} className="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                <div>
+                  <p className="font-semibold">
+                    {job.role ? `${job.role}, ` : ""}
+                    {job.org}
+                  </p>
+                  {job.points[0] && <p className="text-[15px] text-muted">{job.points[0]}</p>}
+                </div>
+                <p className="shrink-0 text-sm text-muted">{[job.when, job.where].filter(Boolean).join(" · ")}</p>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      )}
+      </div>
 
       <Reveal>
         <div className="rounded-3xl border border-line bg-card p-6 sm:p-8 lg:sticky lg:top-24">

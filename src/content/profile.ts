@@ -1,8 +1,10 @@
 // Experience, about and "currently building" content. Edit freely.
 
+// highlight: true = full card on the timeline. false = compact row under "Earlier experience".
 export const experience = [
   {
     org: "Wing & Barrel Ranch",
+    highlight: true,
     role: "Operations & Inventory Intern",
     where: "Sonoma, CA",
     when: "Summer 2026",
@@ -15,6 +17,7 @@ export const experience = [
   },
   {
     org: "Brutal Blends LLC",
+    highlight: true,
     role: "Co-Founder & Operator",
     where: "Mill Valley, CA",
     when: "Mar 2026 to now",
@@ -27,6 +30,7 @@ export const experience = [
   },
   {
     org: "Enbridgement",
+    highlight: false,
     role: "Youth Enrichment Coach",
     where: "", // TODO(Nico): add location
     when: "", // TODO(Nico): add dates
@@ -34,7 +38,17 @@ export const experience = [
     points: ["Taught woodworking and pickleball to kids."],
   },
   {
+    org: "Lappert's Ice Cream",
+    highlight: false,
+    role: "", // TODO(Nico): your title
+    where: "", // TODO(Nico): which shop
+    when: "", // TODO(Nico): dates
+    blurb: "",
+    points: [] as string[], // TODO(Nico): one or two lines on what you did
+  },
+  {
     org: "Superfly Kustomz",
+    highlight: true,
     role: "Founder & Operator",
     where: "Mill Valley, CA",
     when: "2018 to 2021",
