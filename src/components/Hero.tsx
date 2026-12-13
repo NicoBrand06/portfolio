@@ -6,7 +6,6 @@ import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } fro
 import { useEffect } from "react";
 import { site } from "@/content/site";
 
-const PAPER_PLANE_URL = "https://nicobrand06.github.io/paper-plane/";
 
 const container = {
   hidden: {},
@@ -60,99 +59,102 @@ export function Hero() {
       <span aria-hidden="true" className="twinkle absolute left-[50%] top-[78%] size-1.5 rounded-full bg-lime [animation-delay:1s]" />
       <span aria-hidden="true" className="twinkle absolute left-[9%] top-[88%] size-1 rounded-full bg-cyan [animation-delay:2s]" />
 
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-12 sm:px-8 md:pt-20 lg:grid-cols-[1.2fr_1fr] lg:gap-14 lg:pb-28">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-12 sm:px-8 md:pt-20 lg:grid-cols-[1.15fr_1fr] lg:gap-24 lg:pb-28">
         <motion.div variants={container} initial={reduce ? false : "hidden"} animate="show">
           <motion.p
             variants={item}
             className="text-sm font-semibold uppercase tracking-[0.12em] text-accent-text"
           >
-            {site.school} · Aspiring PM
+            {site.school} · Future product manager
           </motion.p>
           <motion.h1
             variants={item}
-            className="mt-5 font-display text-[clamp(2.75rem,7vw,4.75rem)] font-bold leading-[1.02] tracking-[-0.035em]"
+            className="mt-5 font-display text-[clamp(2.6rem,6.4vw,4.5rem)] font-bold leading-[1.03] tracking-[-0.035em]"
           >
-            I build stuff, then&nbsp;I <span className="text-gradient">ship&nbsp;it.</span>
+            I build products from <span className="text-gradient">problem to&nbsp;launch.</span>
           </motion.h1>
           <motion.p variants={item} className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-[19px]">
-            Hi, I&apos;m Nico. I make browser games, co-founded a seasoning brand with my family, and built a
-            barcode system that took inventory lookups from a minute to five seconds.
+            I&apos;m Nico, an Industrial Technology student at Cal Poly headed for product management. I shipped a
+            barcode system that cut item lookups by about 92%, co-founded a seasoning brand, and I&apos;m running a
+            beta booking app for sporting clubs.
           </motion.p>
           <motion.div variants={item} className="mt-8 flex flex-wrap gap-3">
             <Link
               href="/#work"
               className="bg-gradient-accent inline-flex h-13 items-center rounded-full px-7 font-bold text-[#04121a] transition hover:brightness-110"
             >
-              See my projects
+              See my work
             </Link>
-            <Link
-              href="/#contact"
-              className="inline-flex h-13 items-center rounded-full border border-line bg-card px-7 font-semibold transition hover:border-cyan/60"
+            <a
+              href={site.resume}
+              className="inline-flex h-13 items-center gap-2 rounded-full border border-line bg-card px-7 font-semibold transition hover:border-cyan/60"
             >
-              Say hi
-            </Link>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+              </svg>
+              Resume
+            </a>
           </motion.div>
         </motion.div>
 
-        <PlayCard reduce={!!reduce} />
+        <Portrait reduce={!!reduce} />
       </div>
     </section>
   );
 }
 
-function PlayCard({ reduce }: { reduce: boolean }) {
+const proof = [
+  { stat: "~92%", label: "faster item lookups", where: "Wing & Barrel" },
+  { stat: "~55%", label: "gross margin from my pricing model", where: "Brutal Blends" },
+  { stat: "80", label: "automated tests in a live beta", where: "RangeDay" },
+];
+
+function Portrait({ reduce }: { reduce: boolean }) {
   return (
     <motion.div
-      initial={reduce ? false : { opacity: 0, y: 30, rotate: -2 }}
-      animate={reduce ? undefined : { opacity: 1, y: [0, -12, 0], rotate: [-2, 1, -2] }}
-      transition={
-        reduce
-          ? undefined
-          : {
-              opacity: { duration: 0.7, delay: 0.3 },
-              y: { duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.3 },
-              rotate: { duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.3 },
-            }
-      }
-      className="mx-auto w-full max-w-md rounded-3xl border border-line bg-card p-3.5 shadow-[0_30px_80px_var(--shadow)] backdrop-blur-sm lg:max-w-none"
+      initial={reduce ? false : { opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+      className="relative mx-auto w-full max-w-md lg:max-w-none"
     >
-      <a
-        href={PAPER_PLANE_URL}
-        target="_blank"
-        rel="noopener"
-        className="group relative block aspect-[3/2] overflow-hidden rounded-2xl"
-        aria-label="Play Paper Plane in a new tab"
-      >
+      <div className="relative overflow-hidden rounded-[2rem] border border-line bg-card shadow-[0_30px_80px_var(--shadow)]">
         <Image
-          src="/projects/paper-plane/title.webp"
-          alt="Paper Plane title screen: pixel art sunset over hills with Daily Flight, Hangar and Codex buttons"
-          fill
+          src="/photos/headshot.webp"
+          alt="Nico Brand in a suit in front of the Cal Poly sign at sunset"
+          width={900}
+          height={1200}
           priority
-          sizes="(min-width: 1024px) 460px, 90vw"
-          className="object-cover transition duration-500 group-hover:scale-[1.03]"
+          sizes="(min-width: 1024px) 440px, 90vw"
+          className="aspect-[4/5] h-auto w-full object-cover object-top"
         />
-        <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-lg bg-slate-900/80 px-2.5 py-1 text-xs font-semibold text-white">
-          <span className="size-2 rounded-full bg-lime" aria-hidden="true" />
-          Live now
-        </span>
-      </a>
-      <div className="flex items-center justify-between gap-4 px-1.5 pb-1 pt-4">
-        <div>
-          <p className="font-display text-lg font-bold">Paper Plane</p>
-          <p className="mt-0.5 text-sm text-muted">One-button flyer. A run takes a minute.</p>
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/70 to-transparent" />
+        <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3 text-white">
+          <div>
+            <p className="font-display text-xl font-bold">Nico Brand</p>
+            <p className="text-sm text-white/80">ITP at Cal Poly SLO, class of 2029</p>
+          </div>
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold backdrop-blur">
+            <span className="size-2 rounded-full bg-lime" aria-hidden="true" />
+            Open to PM internships
+          </span>
         </div>
-        <a
-          href={PAPER_PLANE_URL}
-          target="_blank"
-          rel="noopener"
-          className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-fg px-5 text-[15px] font-semibold text-bg transition hover:opacity-90"
-        >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M6 4l14 8-14 8z" />
-          </svg>
-          Play now
-        </a>
       </div>
+
+      <ul className="mt-4 grid grid-cols-3 gap-2.5 lg:absolute lg:-left-16 lg:top-10 lg:mt-0 lg:flex lg:w-60 lg:flex-col lg:gap-3">
+        {proof.map((p, i) => (
+          <motion.li
+            key={p.where}
+            initial={reduce ? false : { opacity: 0, x: -16 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.5 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="rounded-2xl border border-line bg-bg/85 p-3 backdrop-blur-md sm:p-4 lg:shadow-[0_12px_40px_var(--shadow)]"
+          >
+            <p className="text-gradient font-display text-2xl font-bold leading-none sm:text-[28px]">{p.stat}</p>
+            <p className="mt-1.5 text-xs leading-snug text-fg/85 sm:text-[13px]">{p.label}</p>
+            <p className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-accent-text">{p.where}</p>
+          </motion.li>
+        ))}
+      </ul>
     </motion.div>
   );
 }

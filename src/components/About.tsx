@@ -1,24 +1,10 @@
-import Image from "next/image";
 import { quickFacts, skills } from "@/content/profile";
 import { Reveal } from "./Reveal";
 
 export function About() {
   return (
-    <div className="mt-12 grid items-start gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14">
+    <div className="mt-12 max-w-4xl">
       <Reveal>
-        <div className="relative mx-auto max-w-sm overflow-hidden rounded-3xl border border-line md:max-w-none">
-          <Image
-            src="/photos/headshot.webp"
-            alt="Nico in a suit in front of the Cal Poly sign at sunset"
-            width={900}
-            height={1200}
-            sizes="(min-width: 768px) 420px, 90vw"
-            className="h-auto w-full"
-          />
-        </div>
-      </Reveal>
-
-      <Reveal delay={0.08}>
         <div className="space-y-5 text-lg leading-relaxed">
           <p>
             I&apos;m an Industrial Technology and Packaging student at Cal Poly, and I want to be a product manager. I
@@ -32,7 +18,7 @@ export function About() {
           </p>
         </div>
 
-        <dl className="mt-8 grid gap-4 sm:grid-cols-2">
+        <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {quickFacts.map((f) => (
             <div key={f.label} className="rounded-2xl border border-line bg-card p-4">
               <dt className="text-xs font-semibold uppercase tracking-wider text-accent-text">{f.label}</dt>
