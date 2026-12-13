@@ -73,11 +73,24 @@ export function Hero() {
           >
             I build products from <span className="text-gradient">problem to&nbsp;launch.</span>
           </motion.h1>
-          <motion.p variants={item} className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-[19px]">
-            I&apos;m Nico, an Industrial Technology student at Cal Poly headed for product management. I shipped a
-            barcode system that cut item lookups by about 92%, co-founded a seasoning brand, and I&apos;m running a
-            beta booking app for sporting clubs.
-          </motion.p>
+          <motion.div variants={item} className="mt-6 max-w-xl space-y-4 text-lg leading-relaxed text-muted sm:text-[19px]">
+            <p>
+              I&apos;m Nico. I study Industrial Technology and Packaging at Cal Poly and I&apos;m working toward
+              product management.
+            </p>
+            <p>
+              I&apos;m running a beta of{" "}
+              <Link href="/work/rangeday" className="font-medium text-fg underline decoration-cyan/60 underline-offset-4 hover:decoration-cyan">
+                RangeDay
+              </Link>
+              , a booking app for sporting clubs, and co-running{" "}
+              <Link href="/work/brutal-blends" className="font-medium text-fg underline decoration-cyan/60 underline-offset-4 hover:decoration-cyan">
+                Brutal Blends
+              </Link>
+              , a seasoning startup, with my dad and brother. Last summer I built the barcode inventory system at
+              Wing &amp; Barrel Ranch.
+            </p>
+          </motion.div>
           <motion.div variants={item} className="mt-8 flex flex-wrap gap-3">
             <Link
               href="/#work"
@@ -103,11 +116,17 @@ export function Hero() {
   );
 }
 
-const proof = [
-  { stat: "~92%", label: "faster item lookups", where: "Wing & Barrel" },
-  { stat: "~55%", label: "gross margin from my pricing model", where: "Brutal Blends" },
-  { stat: "80", label: "automated tests in a live beta", where: "RangeDay" },
-];
+// "What I'm doing now" list. Update it every month or two.
+const now = {
+  updated: "Dec 2026",
+  items: [
+    { text: "Running the RangeDay beta", href: "/work/rangeday" },
+    { text: "Getting Brutal Blends ready for TikTok Shop", href: "/work/brutal-blends" },
+    { text: "Finishing my Lean Six Sigma Green Belt" },
+    { text: "Taking Product School courses" },
+    { text: "Playtesting Pocket Arcade with friends", href: "/work/pocket-arcade" },
+  ],
+};
 
 function Portrait({ reduce }: { reduce: boolean }) {
   return (
@@ -140,21 +159,31 @@ function Portrait({ reduce }: { reduce: boolean }) {
         </div>
       </div>
 
-      <ul className="mt-4 grid grid-cols-3 gap-2.5 lg:absolute lg:-left-16 lg:top-10 lg:mt-0 lg:flex lg:w-60 lg:flex-col lg:gap-3">
-        {proof.map((p, i) => (
-          <motion.li
-            key={p.where}
-            initial={reduce ? false : { opacity: 0, x: -16 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.5 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="rounded-2xl border border-line bg-bg/85 p-3 backdrop-blur-md sm:p-4 lg:shadow-[0_12px_40px_var(--shadow)]"
-          >
-            <p className="text-gradient font-display text-2xl font-bold leading-none sm:text-[28px]">{p.stat}</p>
-            <p className="mt-1.5 text-xs leading-snug text-fg/85 sm:text-[13px]">{p.label}</p>
-            <p className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-accent-text">{p.where}</p>
-          </motion.li>
-        ))}
-      </ul>
+      <motion.div
+        initial={reduce ? false : { opacity: 0, x: -16 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.6, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        className="mt-4 rounded-2xl border border-line bg-bg/85 p-5 backdrop-blur-md lg:absolute lg:-left-20 lg:top-10 lg:mt-0 lg:w-72 lg:shadow-[0_12px_40px_var(--shadow)]"
+      >
+        <div className="flex items-center justify-between gap-3">
+          <p className="font-display text-base font-bold">What I&apos;m doing now</p>
+          <p className="text-xs text-muted">{now.updated}</p>
+        </div>
+        <ul className="mt-3 space-y-2.5">
+          {now.items.map((n) => (
+            <li key={n.text} className="flex gap-2.5 text-[14px] leading-snug">
+              <span aria-hidden="true" className="mt-[7px] size-1.5 shrink-0 rounded-full bg-gradient-to-r from-cyan to-lime" />
+              {n.href ? (
+                <Link href={n.href} className="hover:text-accent-text">
+                  {n.text}
+                </Link>
+              ) : (
+                <span>{n.text}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </motion.div>
     </motion.div>
   );
 }
