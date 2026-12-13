@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { getProject, getProjects } from "@/lib/projects";
 import { Prose } from "@/components/Prose";
 import { Reveal } from "@/components/Reveal";
+import { GamesSection } from "@/components/GamesSection";
 
 export function generateStaticParams() {
   return getProjects().map((p) => ({ slug: p.slug }));
@@ -84,6 +85,8 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             </div>
           )}
         </Reveal>
+
+        {p.slug === "pocket-arcade" && <GamesSection />}
 
         {p.gallery.length > 0 && (
           <Reveal className="mt-10">

@@ -1,0 +1,57 @@
+---
+title: Paper Plane
+hook: A one-button endless flyer. Hold to climb, release to dive. A run takes about a minute.
+order: 1
+status: Live
+cover: /projects/paper-plane/title.webp
+coverAlt: Paper Plane title screen with a pixel sunset
+play: https://nicobrand06.github.io/paper-plane/
+repo: https://github.com/NicoBrand06/paper-plane
+---
+
+## The problem
+
+One-button endless games are perfect for a spare minute in class. But most are shallow. After a few runs there's nothing left to work toward and no reason to open the tab again tomorrow. Games with deep progression fix that, but they usually come with long sessions, energy timers or real-money shops.
+
+**The goal:** keep the one-minute, one-button run, and put a long, generous progression system around it. No paywalls, ever.
+
+## Who it's for
+
+College students on phones and laptops. One-minute sessions between or during classes, often one-handed, usually with the sound off.
+
+## What I built
+
+- **One-button flight.** Climbing costs speed and diving earns it back, so the depth is in managing energy. A timing meter on the throw adds a skill moment before every run.
+- **Six zones plus a secret one,** each with its own hazards, getting harder with distance. The first 150 m are easy so new players can learn.
+- **15 power-ups,** two of them rare legendaries that are short and deliberately overpowered.
+- **12 planes,** each with its own ability, stats and mastery levels, plus 8 pets and a lot of cosmetics.
+- **Two currencies.** Coins come from every run. Stars come from missions and milestones and gate the best items, so they reward playing well, not just grinding.
+- **Daily Flight.** One seeded course a day in a rotating themed world, flown with a special plane, with a streak bonus and a share card.
+
+### Key decisions
+
+| Decision | Why | Trade-off |
+|---|---|---|
+| One button | Learnable in one run, playable one-handed | Less expressive, so plane abilities add depth |
+| Per-plane upgrades | Every new plane is a fresh goal | Switching planes starts upgrades from zero |
+| Generous early game, slow late game | Something is always just within reach in the first sessions | Late-game pacing is an estimate until real players test it |
+| Only the first Daily Flight pays | Stops players re-rolling a bad course | Replays are just for fun |
+| No real money | It's a free game for friends | No monetization, by choice |
+
+## My role
+
+I was the PM. I wrote the PRD and specs, playtested every build and made the design calls. I built it with Claude Code, which wrote the implementation.
+
+## Results and what's next
+
+- Live on GitHub Pages since December 7, 2026.
+- Playtest 2 asked for a once-a-day special run with an overpowered plane and a coin boost. I shipped it as Daily Flight a day later.
+- Economy pacing comes from a spreadsheet model calibrated with bot runs. For example, the Jet unlocks around run 27 and the Golden Plane around 16 hours in. Those are estimates, not measured playtime.
+
+> **To fill in:** how many friends have played, and what they said.
+
+**Next:** more playtests with 5 to 10 friends, then compare the economy model against real runs and retune.
+
+## What I learned
+
+> **To fill in:** a few lines in your own words.

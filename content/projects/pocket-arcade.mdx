@@ -1,6 +1,6 @@
 ---
 title: Pocket Arcade
-hook: Quick pixel games built for a spare minute in class. Three are live and playable right now.
+hook: Quick pixel games built for a spare minute in class. Three of them are playable right now.
 role: Solo builder and PM
 when: 2026
 status: Live
@@ -12,28 +12,6 @@ order: 1
 links:
   - label: Play the arcade
     href: https://nicobrand06.github.io/
-  - label: Paper Plane
-    href: https://nicobrand06.github.io/paper-plane/
-  - label: Pocket Tour
-    href: https://nicobrand06.github.io/pocket-golf/
-  - label: Pocket Drive
-    href: https://nicobrand06.github.io/pocket-drive/
-gallery:
-  - src: /projects/pocket-arcade/hub.webp
-    alt: Pocket Arcade hub page with three game cards
-    caption: The arcade hub. Pick a game and play, no install or account.
-    w: 1200
-    h: 800
-  - src: /projects/paper-plane/title.webp
-    alt: Paper Plane title screen
-    caption: Paper Plane
-    w: 1200
-    h: 800
-  - src: /projects/pocket-tour/title.webp
-    alt: Pocket Tour title screen
-    caption: Pocket Tour
-    w: 1200
-    h: 800
 ---
 
 ## The problem
@@ -48,43 +26,27 @@ Deeper games fix the "why come back" problem, but they come with long sessions, 
 
 College students on phones and laptops. Short sessions between or during classes, often one-handed, usually with the sound off.
 
-## What I built
+## How I run it
 
-A hub site with three games that share one pixel style and one coin wallet.
+I treat the arcade like one product with a few games in it.
 
-- **Paper Plane:** a one-button endless flyer. Hold to climb, release to dive. Six zones, 15 power-ups, 12 planes with their own abilities, pets, cosmetics and a once-a-day Daily Flight with a streak bonus.
-- **Pocket Tour:** a golf game with a real swipe swing. Pull down for power, flick up. Your tempo and swing path shape every shot. A round is 3 holes in about 3 minutes.
-- **Pocket Drive:** a top-down car game with real drift feel. Drift Trials, Highway Cut-Up and Free Roam City, plus ten fictional cars with a garage.
-
-Each game has its own PRD, decision log, playtest log and roadmap in its repo.
-
-### Key decisions
-
-| Decision | Why | Trade-off |
-|---|---|---|
-| One-button flight in Paper Plane | Learnable in one run, playable one-handed in class | Less expressive controls, so plane abilities add depth for players who want it |
-| Swipe swing in Pocket Tour, not a slingshot | Tempo and path carry three skills in one gesture | Harder to learn, so a hint overlay and forgiving tempo windows cover the first swings |
-| 3-hole rounds by default | Matches the length of a session in class | Each hole has to be varied and readable |
-| Daily Flight (added after a playtest) | Friends asked for a once-a-day special run with a big payout | Only the first flight each day pays, so you can't re-roll a bad run |
-| Points only count in real lanes in Pocket Drive (added after a playtest) | A friend found you could farm points on the empty shoulder | The shoulder is still drivable, it just never pays |
-| No real money, ever | It's a free game for friends and a portfolio piece | No monetization, by choice |
+- **Same rules for every game:** a full session in a few minutes, playable one-handed, works on a phone with no install.
+- **One pixel style** across the games, and **one shared coin wallet**, so coins earned in one game can be spent in another.
+- **Every game gets a PRD, a decision log, a playtest log and a roadmap** before and while it's built.
+- **Playtests drive the changes.** Friends play, I write down what they say, and the next build fixes it. Each game's case study above has the details.
+- **No real money, ever.** It's a free arcade for friends and a portfolio piece.
 
 ## My role
 
-I was the PM. I wrote the specs, playtested every build and made the design calls: controls, zones, progression, art direction. I built it with Claude Code, which wrote the implementation.
+I was the PM for all of it. I wrote the specs, playtested every build and made the design calls: controls, progression, art direction. I built the games with Claude Code, which wrote the implementation.
 
 ## Results and what's next
 
-Friends have been playtesting since early December 2026, and each playtest has changed the game:
-
-- Pocket Tour playtest 1: chips stopped dead instead of rolling out. I fixed it by scaling spin with swing power and landing angle.
-- Pocket Tour playtest 3: the short game was hard to judge. I added a gap wedge, a lob wedge and a shot preview. On the range, 10, 20 and 40 yard chips now finish within 2 yards of the target.
-- Paper Plane playtest 2: feedback asked for a daily special run, which became Daily Flight.
-- Pocket Drive playtest 4: in a scripted lane change test across all 10 cars, peak slip went from up to 90 degrees (two cars spun out) to under 4 degrees.
+Three games are playable now. Paper Plane and Pocket Tour are live, and Pocket Drive is in progress. Friends have been playtesting since early December 2026.
 
 > **To fill in:** how many people have played, any numbers you have (runs, return visits, favorite game) and a quote or two from playtesters.
 
-**Next:** daily brain teaser puzzles in the style of Wordle, Connections and Globle, lightweight analytics for the metrics I'd track (runs per session, D1 and D7 retention, where people quit) and more playtests.
+**Next:** daily brain teaser puzzles in the style of Wordle, Connections and Globle, lightweight analytics (runs per session, D1 and D7 retention, where people quit) and more playtests.
 
 ## What I learned
 

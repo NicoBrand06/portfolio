@@ -1,0 +1,56 @@
+---
+title: Pocket Drive
+hook: A retro pixel car game with real drift feel. Drift a parking lot, cut through traffic or cruise a city at night.
+order: 3
+status: In progress
+cover: /projects/pocket-drive/title.webp
+coverAlt: Pocket Drive menu with Drift Trials, Highway Cut-Up and Free Roam modes
+play: https://nicobrand06.github.io/pocket-drive/
+repo: https://github.com/NicoBrand06/pocket-drive
+---
+
+## The problem
+
+Browser car games tend to be either "steer left and right to dodge" runners with no car feel, or 3D racers that need a download and long sessions. What makes car games fun is the car: weight shifting under braking, the rear stepping out, catching a slide with countersteer. And a garage to make the car yours.
+
+**The goal:** real drift and grip feel in a top-down pixel game that loads instantly, runs at 60 fps on a phone, and gives a full run in a minute or a few.
+
+## Who it's for
+
+College students on phones and laptops who like cars. Short sessions, often one-handed.
+
+## What I built
+
+- **Arcade car physics** with weight transfer, a tire grip curve, a handbrake, countersteer and nitro, plus a small drift assist so long slides work on a phone.
+- **Three modes,** each a different skill: Drift Trials (60 seconds, style), Highway Cut-Up (endless, nerve) and Free Roam City (no timer).
+- **Ten look-alike cars with fictional names,** so the shapes feel familiar without any trademarks.
+- **A garage** with upgrades, a grip to drift slider and cosmetics.
+- **A shared arcade wallet,** so coins from any Pocket Arcade game work here too.
+
+### Key decisions
+
+| Decision | Why | Trade-off |
+|---|---|---|
+| Arcade physics, not a sim | Real feel that works on a phone | Tuned by hand, not realistic |
+| Handling changes by mode | Highway needs quick, grippy lane changes, drifting needs slide | Cars feel more alike on the highway |
+| No points on the shoulder | A playtester found it was a free lane | The shoulder is still drivable, it just never pays |
+| Three modes first | Ship and test before building Touge, Cop Chase and Drag Race | Fewer modes at launch |
+
+## My role
+
+I was the PM. I wrote the specs, playtested and made the design calls. I built it with Claude Code, which wrote the implementation.
+
+## Results and what's next
+
+**Playtest 4 (December 9, 2026):** a friend found two problems in Highway Cut-Up. You could farm points by driving down the empty shoulder, and the cars drifted when they should feel quick and snappy.
+
+- I made the shoulder pay nothing and added rumble strips and parked cars to it.
+- I gave each mode its own handling profile. In a scripted lane change test across all 10 cars, peak slip went from up to 90 degrees, with two cars spinning out, to under 4 degrees.
+
+> **To fill in:** did the tester feel the difference?
+
+**Next:** playtest on real phones and tune drift feel, medal targets and traffic density. Then decide on the next modes.
+
+## What I learned
+
+> **To fill in:** a few lines in your own words.

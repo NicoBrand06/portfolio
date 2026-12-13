@@ -1,0 +1,55 @@
+---
+title: Pocket Tour
+hook: Retro golf with a real swipe swing. Your tempo and swing path shape every shot. 3 holes in about 3 minutes.
+order: 2
+status: Live
+cover: /projects/pocket-tour/title.webp
+coverAlt: Pocket Tour title screen with a pixel golf course
+play: https://nicobrand06.github.io/pocket-golf/
+repo: https://github.com/NicoBrand06/pocket-golf
+---
+
+## The problem
+
+Most casual browser golf games use a slingshot: drag back and let go. It's easy to learn, but every shot feels the same. Console golf gets the feeling right, because tempo and swing path decide the shot. That depth usually comes with 18-hole rounds, menus and downloads.
+
+**The goal:** bring that swing feel to the browser in a round that fits between classes. Open a tab, play 3 holes in about 3 minutes, close it.
+
+## Who it's for
+
+College students on phones and laptops. Short sessions, often one-handed, sometimes with the sound off. And, honestly, golfers like me.
+
+## What I built
+
+- **A swipe swing.** Pull down for the backswing and flick up for the downswing. Downswing speed sets tempo and sideways drift sets path, so a lazy flick slices and a clean one flies straight.
+- **Shot shaping** with a small pad for draw, fade, high and low, plus a spin control.
+- **Club tiers.** You start with rental clubs and earn better sets, so gear gives a reason to earn coins. The gaps are small so skill still matters most.
+- **A retro pseudo-3D view** from behind the golfer that runs at 60 fps on a mid-range phone.
+- **Swing Rank** progression with five tiers that look better and add small perks.
+
+### Key decisions
+
+| Decision | Why | Trade-off |
+|---|---|---|
+| Swipe swing, not slingshot | One gesture carries power, tempo and path | Harder to learn, so there's a hint overlay and forgiving tempo windows |
+| 3-hole rounds by default | Matches a session in class | Each hole has to be varied and readable |
+| Automatic tap-ins under 2 ft | Putting out a 1-foot putt is busywork | Removes a tiny chance to miss |
+| Small gear gaps | Skill should beat grinding | Upgrades feel less dramatic |
+
+## My role
+
+I was the PM. I wrote the specs, playtested every build and made the design calls on the swing model, round length, progression and art. I built it with Claude Code, which wrote the implementation.
+
+## Results and what's next
+
+Three playtests on December 8, 2026, each one changed the game:
+
+- **Playtest 1:** a friend found it fun and easy to use, but chips stopped dead instead of rolling out. I fixed it by scaling spin with swing power and landing angle.
+- **Playtest 2:** the sounds didn't feel like golf. I rebuilt them all, with a different sound for driver, irons, wedges and putter, and duller sounds on mishits.
+- **Playtest 3:** the short game was hard to judge. I added a gap wedge, a lob wedge and a shot preview. On the range, 10, 20 and 40 yard chips now finish within 2 yards of the target.
+
+**Next:** tune tempo windows from real swing data, add a daily challenge leaderboard and more course themes.
+
+## What I learned
+
+> **To fill in:** a few lines in your own words.
