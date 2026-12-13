@@ -80,3 +80,21 @@ body {
   html { scroll-behavior: auto; }
   .twinkle { animation: none; }
 }
+
+/* Case study typography */
+.prose-case { font-size: 1.0625rem; line-height: 1.75; color: var(--fg); }
+.prose-case h2 { font-family: var(--font-space-grotesk); font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; margin: 3rem 0 0.75rem; }
+.prose-case h3 { font-family: var(--font-space-grotesk); font-size: 1.25rem; font-weight: 700; margin: 2rem 0 0.5rem; }
+.prose-case p { margin: 0.9rem 0; color: color-mix(in srgb, var(--fg) 85%, var(--muted)); }
+.prose-case ul, .prose-case ol { margin: 0.9rem 0; padding-left: 1.25rem; }
+.prose-case ul { list-style: disc; }
+.prose-case ol { list-style: decimal; }
+.prose-case li { margin: 0.4rem 0; padding-left: 0.25rem; }
+.prose-case li::marker { color: #22d3ee; }
+.prose-case strong { color: var(--fg); font-weight: 600; }
+.prose-case a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.prose-case table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.prose-case th, .prose-case td { text-align: left; padding: 0.7rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+.prose-case th { font-weight: 600; background: var(--card); }
+.prose-case tr:last-child td { border-bottom: 0; }
+.prose-case > :first-child { margin-top: 0; }

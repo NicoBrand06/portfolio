@@ -17,6 +17,7 @@ export type Project = {
   size: ProjectSize;
   order: number;
   links: { label: string; href: string }[];
+  gallery: { src: string; alt: string; caption?: string; w?: number; h?: number }[];
   body: string;
 };
 
@@ -41,6 +42,7 @@ export function getProjects(): Project[] {
         size: (data.size ?? "small") as ProjectSize,
         order: data.order ?? 99,
         links: data.links ?? [],
+        gallery: data.gallery ?? [],
         body: content,
       };
     })
