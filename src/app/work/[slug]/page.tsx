@@ -90,16 +90,16 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
 
         {p.gallery.length > 0 && (
           <Reveal className="mt-10">
-            <div className={`grid gap-3 sm:gap-4 ${p.gallery.length > 1 ? "grid-cols-2" : ""}`}>
+            <div className={`grid gap-3 sm:gap-4 ${p.gallery.length > 1 ? "grid-cols-2 sm:grid-cols-12" : ""}`}>
               {p.gallery.map((g, k) => (
-                <figure key={g.src} className={p.gallery.length > 2 && k === 0 ? "col-span-2" : ""}>
+                <figure key={g.src} className={galleryItemClass(p.gallery, k)}>
                   <div className="overflow-hidden rounded-2xl border border-line bg-card">
                     <Image
                       src={g.src}
                       alt={g.alt}
                       width={g.w ?? 1600}
                       height={g.h ?? 1000}
-                      sizes="(min-width: 896px) 832px, 100vw"
+                      sizes={k === 0 ? "(min-width: 896px) 832px, 100vw" : "(min-width: 896px) 420px, 50vw"}
                       className="h-auto w-full"
                       priority={k === 0}
                     />
@@ -130,4 +130,16 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
       </div>
     </article>
   );
+}
+
+type GalleryItem = { w?: number; h?: number };
+
+// Wide shots span the row; phone screenshots sit 3 or 4 across so they don't tower over the page.
+function galleryItemClass(gallery: GalleryItem[], k: number) {
+  if (gallery.length < 2) return "";
+  if (gallery.length > 2 && k === 0) return "col-span-2 sm:col-span-12";
+  const isPortrait = (g: GalleryItem) => (g.h ?? 0) > (g.w ?? 0);
+  const portraits = gallery.filter((g, i) => i > 0 && isPortrait(g)).length;
+  if (isPortrait(gallery[k]) && portraits >= 3) return portraits >= 4 ? "sm:col-span-3" : "sm:col-span-4";
+  return "sm:col-span-6";
 }

@@ -1,49 +1,111 @@
 ---
 title: RangeDay
-hook: A booking and events app for sporting clubs. Live multi-club beta with 80 automated tests.
+hook: A member app for private sporting clubs. Book a field or a lesson, see how busy it is and RSVP to events. Live beta with 92 tests.
 role: Founder and product lead
 when: Nov 2026 to now
 status: Beta
 tags: [Mobile app, PRD, RICE]
-cover: ""
+cover: /projects/rangeday/cover.webp
+coverAlt: Three RangeDay phone screens showing how busy each area is, booking a time and upcoming events
 size: wide
 order: 2
+links:
+  - label: Try the live demo
+    href: https://rangeday.vercel.app
+  - label: Code and product notes on GitHub
+    href: https://github.com/NicoBrand06/rangeday
+gallery:
+  - src: /projects/rangeday/10-staff-today.webp
+    alt: Staff desk with today's bookings, check-ins and a busy meter for each area
+    caption: The staff desk. Every booking from the app and the phone in one list, with one-tap check-in.
+    w: 1920
+    h: 1350
+  - src: /projects/rangeday/02-home-busy.webp
+    alt: Member home screen showing how busy each area is today
+    caption: Home shows how busy each area is, hour by hour.
+    w: 780
+    h: 1688
+  - src: /projects/rangeday/04-book-shared.webp
+    alt: Booking a shared area showing how many of 5 places are booked at each time
+    caption: Shared areas show "2 of 5 booked" so you know what you're walking into.
+    w: 780
+    h: 1688
+  - src: /projects/rangeday/06-lesson.webp
+    alt: Booking a lesson with instructors and their open times
+    caption: Book a lesson. Instructors can never be double-booked.
+    w: 780
+    h: 1688
+  - src: /projects/rangeday/16-let-the-shop-know.webp
+    alt: Let the shop know form with a call line for urgent issues
+    caption: '"Tell the shop" sends non-urgent requests to the pro shop.'
+    w: 780
+    h: 1688
 ---
+
+> The demo club, Oak & Feather Ranch, is fictional. Every member, booking and number in the demo and in the case study is synthetic.
 
 ## The problem
 
-At Wing & Barrel Ranch I saw how members actually used the club. Booking a session, finding out about events and checking how busy the range was all took a phone call or a walk to the front desk.
+At Wing & Barrel Ranch I saw how members actually used the club. Booking a field, finding out about events and checking how busy the range was all took a phone call or a walk to the front desk.
+
+For the case study I modeled a club of 850 members, about 600 of them active, where everything runs through the desk phone and a paper binder:
+
+- 51% of 640 desk calls in two weeks were about bookings, and another 18% were "do you have X in stock?"
+- The binder causes about 6 double-bookings a month, and nobody can measure no-shows (about 9%).
+- Staff spend roughly 20 hours a week on routine calls.
+
+The discovery work behind it: 14 member interviews, 6 staff interviews, a 212-person survey and a call log, all synthetic.
 
 ## Who it's for
 
-Members of private sporting clubs who want to book and plan from their phone, and the staff who run the range and events.
+- **Sam, a weekend member** who plans at 11 pm and wants to lock in a Saturday slot without calling.
+- **Jordan, the front desk lead** who needs app and phone bookings in one place.
+- **The club manager** who sets the club up and wants to measure it.
 
 ## What I built
 
-RangeDay is a booking and events app for sporting clubs, live as a multi-club beta on a demo club.
+RangeDay is a mobile-first member app with a staff console for tablet or desktop. It's a working beta with real accounts and a real database.
 
-- Session booking and lesson booking
-- Events with automatic waitlists
-- A real-time busyness meter, so members can see how crowded the range is before they drive out
-- Reserve gear for pickup
-- Accounts, staff roles and a club settings admin, so one app can run more than one club
-- 80 automated tests
+- **Three booking types.** Your own field per 30 minutes (Trap, Skeet, 5-Stand), shared areas with a limit per slot (flat range, fishing pond, archery), and a walk-around clays course that's never "full" but shows Quiet, Moderate or Busy.
+- **Lessons** with instructors, weekly availability and days off.
+- **A busy meter for every area,** hour by hour, for any day.
+- **Events** with repeating series and a waitlist that moves the next person up automatically.
+- **Reserve for pickup,** where staff confirm or decline with a note.
+- **Tell the shop,** a one-way request queue from members to the pro shop.
+- **Club settings,** so hours, areas, shop items, policies and branding aren't hard-coded.
+- **92 automated tests,** including simultaneous taps to prove nothing can be overbooked.
 
-I also wrote a full product case study for it (with synthetic data): discovery synthesis, a PRD, 24 features prioritized with RICE and MoSCoW, a capacity-based roadmap, a North Star metric with guardrails, and wireframes.
+I also wrote a full product case study: discovery synthesis, a PRD, 24 features prioritized with RICE and MoSCoW, a capacity-based roadmap, a North Star metric with guardrails, and wireframes.
 
 ### Key decision: reserve for pickup, not live inventory
 
-The first plan was a live inventory of gear and ammo. I swapped it for reserve-for-pickup once it was clear that staff would have to update stock by hand, which wouldn't scale. A point-of-sale integration can wait until there's real demand for it.
+Stock questions were 18% of desk calls, so live inventory looked like the obvious feature. But a live stock feed from the club's system is the riskiest dependency in the plan, and showing stock that's wrong is worse than showing none. So a reservation is a request, and staff check the real shelf. If the decline rate is high, that's the evidence to fund the point-of-sale integration next.
+
+### Key decision: build what can be proven end to end
+
+The roadmap leads with reminders, stock checks and weather alerts. All three need outside systems that would be faked in a prototype. So I built the parts that show the full loop for real (member asks, staff act, member sees the result) and wrote down why the build order differs from the roadmap.
+
+## How it's measured
+
+| Metric | Type | Baseline to 6-month target |
+|---|---|---|
+| Self-serve booking share | North Star | 0% to 60% |
+| Booking calls per week | Input | 164 to 70 |
+| No-show rate | Input | 9% to 5% |
+| Peak utilization | Input | 71% to 80% |
+| Double-bookings | Guardrail | 6 a month to 0 |
+
+Every booking records whether it came from the app or the phone, so the North Star shows live on the staff desk.
 
 ## My role
 
-Founder and product lead. I ran discovery, wrote the PRD, prioritized the features and built the app with Claude Code.
+Founder and product lead. I ran discovery, wrote the PRD and the decision log, prioritized the features, and built it with Claude Code. I set the scope and made the product calls, and Claude Code wrote most of the code under my direction.
 
 ## Results and what's next
 
-> **To fill in:** screenshots, a beta link if it can be public, and any feedback from members or staff.
+> **To fill in:** any feedback from real members or staff, or a club you're talking to.
 
-**Next:** get it in front of a real club and measure bookings per member against the North Star metric.
+**Next:** get it in front of a real club and measure self-serve booking share against the North Star.
 
 ## What I learned
 

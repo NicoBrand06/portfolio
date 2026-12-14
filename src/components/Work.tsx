@@ -1,12 +1,11 @@
 import { getProjects } from "@/lib/projects";
 import { currentlyBuilding } from "@/content/profile";
 import { ProjectCard } from "./ProjectCard";
-import { ArcadeArt, BrutalBlendsArt, FlipSeakArt, LeanSixSigmaArt, RangeDayArt, TidyArt } from "./ProjectArt";
+import { ArcadeArt, BrutalBlendsArt, FlipSeakArt, LeanSixSigmaArt, TidyArt } from "./ProjectArt";
 import { Reveal } from "./Reveal";
 
 const art: Record<string, React.ReactNode> = {
   "pocket-arcade": <ArcadeArt />,
-  rangeday: <RangeDayArt />,
   flipseak: <FlipSeakArt />,
   tidy: <TidyArt />,
   "brutal-blends": <BrutalBlendsArt />,

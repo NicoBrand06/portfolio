@@ -77,5 +77,6 @@ export const skills = {
 };
 
 export const currentlyBuilding = [
+  { title: "Product School final project", note: "Taking a B2B logistics product from problem to launch plan for my PM certification. Discovery is done.", status: "In progress" },
   { title: "Daily puzzles", note: "Wordle and Connections style brain teasers for Pocket Arcade.", status: "Planned" },
 ];
