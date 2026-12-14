@@ -98,3 +98,14 @@ body {
 .prose-case th { font-weight: 600; background: var(--card); }
 .prose-case tr:last-child td { border-bottom: 0; }
 .prose-case > :first-child { margin-top: 0; }
+
+.prose-case pre {
+  margin: 1.25rem 0;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+  padding: 0.9rem 1rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}

@@ -1,0 +1,60 @@
+---
+title: Tidy
+hook: A command line tool that cleans up messy folders like Downloads with simple rules. It never deletes a file.
+role: Solo builder and PM
+when: Dec 2026
+status: v1 shipped
+tags: [CLI, Python, Open source]
+cover: ""
+size: small
+order: 4
+links:
+  - label: Code and docs on GitHub
+    href: https://github.com/NicoBrand06/tidy
+---
+
+## The problem
+
+My Downloads folder hit about 145 loose files. More than 10 versions of my resume, lecture PDFs, duplicate downloads and around 1 GB of old installers. I'd clean it by hand and it would be a mess again a few weeks later.
+
+## Who it's for
+
+Students and professionals whose Downloads or Desktop keeps filling up, who want it sorted without worrying about losing something.
+
+## What I built
+
+Tidy is a small command line tool. You write a few rules in a YAML file, like "PDFs with resume in the name go to Career/Resumes", and Tidy follows them.
+
+- **`tidy plan`** shows exactly what would move, before anything happens
+- **`tidy run`** does the moves, and never overwrites a file
+- **`tidy undo`** puts everything back
+- Finds exact duplicate files and sets them aside in `_to_delete/duplicates` for you to review
+- A guided mode with arrow keys, for people who don't want to learn commands
+- A one-line installer and 90+ automated tests
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/NicoBrand06/tidy/main/install.sh | bash
+```
+
+### Key decisions
+
+- **Never delete.** Anything that looks like junk goes to a `_to_delete` folder you empty yourself. Trust matters more than speed for a tool that touches your files.
+- **Preview first.** A dry run is the default way in, so the first thing you see is a plan, not a surprise.
+- **Rules, not file types.** Sorting by file type alone puts your resume next to a random receipt. A rules file lets you say what actually matters.
+- **Top level only.** It doesn't dig into subfolders, so it can't mess up folders you already organized.
+
+## My role
+
+Solo builder and PM. I wrote the problem statement, made and logged the product decisions, and built it with Claude Code.
+
+## Results and what's next
+
+Success metrics I set: about 20 or fewer loose files after a weekly run, nothing ever lost, undo always works, and under 2 minutes from install to the first preview.
+
+> **To fill in:** how many loose files your Downloads has after using Tidy, and anyone else who's tried it.
+
+**Next:** watch mode and scheduling, so it runs on its own.
+
+## What I learned
+
+> **To fill in:** a few lines in your own words.

@@ -77,7 +77,5 @@ export const skills = {
 };
 
 export const currentlyBuilding = [
-  { title: "Chaos Rules Royale", note: "A Roblox game where players vote on chaotic rules each round, then get eliminated.", status: "In progress" },
   { title: "Daily puzzles", note: "Wordle and Connections style brain teasers for Pocket Arcade.", status: "Planned" },
-  { title: "File organizer", note: "A simple tool to keep my files organized.", status: "Planned" },
 ];

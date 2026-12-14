@@ -75,3 +75,52 @@ export function ArcadeArt() {
     </div>
   );
 }
+
+export function FlipSeakArt() {
+  return (
+    <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(circle_at_75%_20%,rgba(163,230,53,0.28),transparent_55%),linear-gradient(135deg,#0a1f17,#0d2a1d)] p-5">
+      <div className="w-full max-w-[15rem] rounded-2xl border border-white/10 bg-white/5 p-3.5 text-white backdrop-blur" aria-hidden="true">
+        <div className="flex items-center justify-between">
+          <span className="rounded-md bg-lime px-2 py-0.5 text-xs font-bold text-black">BUY</span>
+          <span className="text-[11px] text-white/60">Example check</span>
+        </div>
+        <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 text-[12px]">
+          <dt className="text-white/60">Asking</dt>
+          <dd className="text-right font-semibold">$60</dd>
+          <dt className="text-white/60">Resells ~</dt>
+          <dd className="text-right font-semibold">$140</dd>
+          <dt className="text-white/60">Net profit</dt>
+          <dd className="text-right font-semibold text-lime">+$52</dd>
+        </dl>
+        <p className="mt-2 text-[11px] text-white/50">57% under resale</p>
+      </div>
+    </div>
+  );
+}
+
+export function TidyArt() {
+  const lines = [
+    ["resume_v11.pdf", "Career/Resumes"],
+    ["Zoom.pkg", "_to_delete"],
+    ["notes (1).txt", "_to_delete/duplicates"],
+  ];
+  return (
+    <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(circle_at_20%_20%,rgba(34,211,238,0.22),transparent_55%),linear-gradient(135deg,#0b1220,#101a2c)] p-5">
+      <div className="w-full max-w-[17rem] overflow-hidden rounded-xl border border-white/10 bg-black/60 font-mono text-[11px] leading-relaxed text-white/85" aria-hidden="true">
+        <div className="flex gap-1.5 border-b border-white/10 px-3 py-2">
+          <span className="size-2 rounded-full bg-white/25" />
+          <span className="size-2 rounded-full bg-white/25" />
+          <span className="size-2 rounded-full bg-white/25" />
+        </div>
+        <div className="space-y-0.5 p-3">
+          <p><span className="text-cyan">$</span> tidy plan</p>
+          {lines.map(([a, b]) => (
+            <p key={a} className="truncate">
+              <span className="text-white/60">{a}</span> <span className="text-lime">→</span> {b}
+            </p>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

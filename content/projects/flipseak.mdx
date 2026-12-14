@@ -1,0 +1,76 @@
+---
+title: FlipSeak
+hook: Tells you in under a minute if a Marketplace listing is worth buying to resell. One screenshot, no typing.
+role: Solo builder and PM
+when: Dec 2026
+status: Live, private beta
+tags: [AI product, Next.js, User feedback]
+cover: ""
+size: small
+order: 3
+links:
+  - label: Open the app
+    href: https://flipseak.vercel.app
+  - label: PRD and code on GitHub
+    href: https://github.com/NicoBrand06/flipseak
+gallery:
+  - src: /projects/flipseak/check.webp
+    alt: FlipSeak Check screen with a screenshot drop zone and a Check this deal button
+    caption: "Check: add one screenshot and it reads the item and price for you."
+    w: 860
+    h: 1400
+  - src: /projects/flipseak/home.webp
+    alt: FlipSeak Shop screen with Reselling and Buying for me tabs and a deal search
+    caption: "Shop: search live listings, ranked by how far under resale they are."
+    w: 860
+    h: 1400
+---
+
+## The problem
+
+Checking if a Facebook Marketplace listing is a good flip takes about 10 minutes. You figure out what the item is, dig up recent sold prices, then do the math on fees and shipping. By then someone else has messaged the seller.
+
+## Who it's for
+
+Resellers who flip used stuff on the side. Later, regular bargain hunters who just want to know if a price is fair.
+
+## What I built
+
+FlipSeak is a phone-first web app. The goal in the PRD: get "is this a deal?" from about 10 minutes to under 60 seconds, for a few cents per check.
+
+- **Check:** paste one screenshot of a listing. Claude reads the item and the price, splits bundles and flags anything it isn't sure about.
+- **Sold comps:** it looks up recent sold prices (eBay sold first) and shows every source with a link.
+- **The math:** median resale, eBay fees, shipping, net profit and ROI.
+- **A verdict:** BUY, NEGOTIATE (with a target offer and a message you can copy) or PASS. My buy rule is at least 35% under resale and at least $40 profit.
+- **Shop:** live listings ranked by how far under resale they are, with a Reselling or Buying for me toggle.
+- **Flip Log:** tracks each item from watching to sold, with real profit, days to sell and how close the estimate was.
+
+Built with Next.js, Supabase and the Claude API. It never scrapes Facebook or messages sellers.
+
+### Key decision: screenshot, not a pasted link
+
+I wanted to paste a Marketplace link and be done. That means scraping Facebook, which breaks their terms and usually needs a login anyway. So I cut every typing step from the screenshot flow instead. Add one screenshot and the check runs by itself, so it's about as fast as a link.
+
+## Being my own user
+
+I logged every piece of feedback from real use, what it told me and what changed. A few that shaped the product:
+
+- **"If a check is slower than eyeballing it, the tool loses."** Time per check became the metric that matters, so the check now starts from one screenshot with zero typing.
+- **A confident wrong answer is worse than a short pause.** Blurry screenshots now stop before any paid search and ask for a better one.
+- **The real job is finding deals, not checking ones you already found.** Shop became the home screen.
+- **A rare putter got zero comps** with a 90-day window, so rare items now search back 12 months.
+- **"More than golf clubs."** It started as a golf club tool and now works for any category, including clothes and collectables.
+
+## My role
+
+Solo builder and PM. I wrote the PRD, ran the feedback log, made the product calls and built it with Claude Code.
+
+## Results and what's next
+
+> **To fill in:** how many listings you've checked, any flips you actually made (bought for, sold for, days to sell) and how close the estimate was.
+
+**Next:** measure seconds from opening the app to a verdict, and how often the price is read right from the screenshot.
+
+## What I learned
+
+> **To fill in:** a few lines in your own words.
