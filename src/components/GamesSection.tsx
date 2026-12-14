@@ -36,7 +36,7 @@ export function GamesSection() {
                   className="object-cover transition duration-500 group-hover:scale-[1.03]"
                 />
                 <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-lg bg-slate-900/80 px-2.5 py-1 text-xs font-semibold text-white">
-                  <span className={`size-2 rounded-full ${g.status === "Live" ? "bg-lime" : "bg-amber-400"}`} aria-hidden="true" />
+                  <span className={`size-2 rounded-full ${g.status.startsWith("Playable") ? "bg-lime" : "bg-amber-400"}`} aria-hidden="true" />
                   {g.status}
                 </span>
               </a>

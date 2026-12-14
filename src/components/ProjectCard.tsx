@@ -70,7 +70,11 @@ export function ProjectCard({ project, art }: { project: Project; art?: ReactNod
         <div className="relative flex flex-col gap-3 p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
             <h3 className={`min-w-0 font-display font-bold tracking-tight ${large ? "text-3xl" : "text-xl"}`}>{project.title}</h3>
-            <span className="shrink-0 rounded-full border border-line px-2.5 py-1 text-xs font-medium text-muted">
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line px-2.5 py-1 text-xs font-medium text-muted">
+              <span
+                aria-hidden="true"
+                className={`size-1.5 rounded-full ${project.status === "Finished" ? "bg-cyan" : "bg-lime"}`}
+              />
               {project.status}
             </span>
           </div>
