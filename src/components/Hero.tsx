@@ -163,7 +163,7 @@ function Portrait({ reduce }: { reduce: boolean }) {
         initial={reduce ? false : { opacity: 0, x: -16 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.6, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
-        className="mt-4 rounded-2xl border border-line bg-bg/85 p-5 backdrop-blur-md lg:absolute lg:-left-20 lg:top-10 lg:mt-0 lg:w-72 lg:shadow-[0_12px_40px_var(--shadow)]"
+        className="mt-4 rounded-2xl border border-line bg-card p-5"
       >
         <div className="flex items-center justify-between gap-3">
           <p className="font-display text-base font-bold">What I&apos;m doing now</p>
