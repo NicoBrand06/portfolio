@@ -57,4 +57,10 @@ I designed and built it on my own, with help from AI tools.
 
 ## What I learned
 
-> **To fill in:** a few lines in your own words.
+Building the WBR inventory workbook with synthetic data taught me how to scope a tool around the real problem. The core question was what stock we have, where it is, and whether the numbers are right.
+
+I made deliberate tradeoffs like using INDEX/MATCH and skipping pivots so it would work for whoever opened it. I learned that trust matters as much as features, which is why every Data Check has to pass.
+
+Making the fake data realistic meant I had to understand how inventory actually moves: opening counts, about 10 deliveries a week, cycle counts across 7 locations.
+
+It also pushed me to use judgment on privacy and honesty. I kept out serial numbers, customer info and regulated records, labeled everything as demo data, and flagged metrics I didn't have instead of making them up.
