@@ -1,4 +1,11 @@
+import Image from "next/image";
 import { quickFacts, skills } from "@/content/profile";
+
+const photos = [
+  { src: "/photos/golf.webp", alt: "Nico teeing off at Morro Bay Golf Course", caption: "Morro Bay Golf Course", w: 665, h: 887 },
+  { src: "/photos/race.webp", alt: "Nico and a friend with finisher medals after the SLO Half Marathon", caption: "SLO Half Marathon", w: 768, h: 1024 },
+  { src: "/photos/donation.webp", alt: "Nico and a friend dropping off bags of toys for Toys for Tots", caption: "Toys for Tots drop-off with Wing & Barrel Ranch", w: 768, h: 1024 },
+];
 import { Reveal } from "./Reveal";
 
 export function About() {
@@ -17,6 +24,19 @@ export function About() {
             I&apos;m not building something, I&apos;m probably on a golf course.
           </p>
         </div>
+
+        <ul className="mt-8 grid grid-cols-3 gap-3 sm:gap-4" aria-label="Outside of work">
+          {photos.map((ph) => (
+            <li key={ph.src}>
+              <figure>
+                <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-line bg-card">
+                  <Image src={ph.src} alt={ph.alt} fill sizes="(min-width: 768px) 290px, 33vw" className="object-cover" />
+                </div>
+                <figcaption className="mt-2 text-xs leading-snug text-muted sm:text-sm">{ph.caption}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
 
         <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {quickFacts.map((f) => (
