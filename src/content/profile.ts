@@ -45,7 +45,7 @@ export const experience = [
     when: "2021 to 2023",
     blurb: "",
     points: [
-      "Served 300+ customers a shift in a high-volume scoop shop during peak tourist season, handling transactions and preparing orders.",
+      "Served 300+ customers a day in a high-volume scoop shop during peak tourist season, handling transactions and preparing orders.",
       "Trained new staff and handled closing procedures.",
     ],
   },
