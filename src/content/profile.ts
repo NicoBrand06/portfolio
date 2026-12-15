@@ -32,19 +32,22 @@ export const experience = [
     org: "Enbridgement",
     highlight: false,
     role: "Youth Enrichment Coach",
-    where: "", // TODO(Nico): add location
-    when: "", // TODO(Nico): add dates
+    where: "Mill Valley, CA",
+    when: "Summer 2025",
     blurb: "",
     points: ["Taught woodworking and pickleball to kids."],
   },
   {
     org: "Lappert's Ice Cream",
     highlight: false,
-    role: "", // TODO(Nico): your title
-    where: "", // TODO(Nico): which shop
-    when: "", // TODO(Nico): dates
+    role: "Team Member",
+    where: "Sausalito, CA",
+    when: "2021 to 2023",
     blurb: "",
-    points: [] as string[], // TODO(Nico): one or two lines on what you did
+    points: [
+      "Served 300+ customers a shift in a high-volume scoop shop during peak tourist season, handling transactions and preparing orders.",
+      "Trained new staff and handled closing procedures.",
+    ],
   },
   {
     org: "Superfly Kustomz",

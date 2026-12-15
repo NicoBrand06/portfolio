@@ -48,7 +48,7 @@ export function Experience() {
                     {job.role ? `${job.role}, ` : ""}
                     {job.org}
                   </p>
-                  {job.points[0] && <p className="text-[15px] text-muted">{job.points[0]}</p>}
+                  {job.points.length > 0 && <p className="text-[15px] text-muted">{job.points.join(" ")}</p>}
                 </div>
                 <p className="shrink-0 text-sm text-muted">{[job.when, job.where].filter(Boolean).join(" · ")}</p>
               </li>
