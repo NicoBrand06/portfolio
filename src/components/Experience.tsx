@@ -9,8 +9,8 @@ export function Experience() {
       <div>
       <ol className="relative border-l border-line pl-8">
         {main.map((job, i) => (
-          <Reveal key={job.org} delay={i * 0.05} className="relative pb-12 last:pb-0">
-            <li className="list-none">
+          <li key={job.org} className="relative list-none pb-12 last:pb-0">
+            <Reveal delay={i * 0.05}>
               <span
                 aria-hidden="true"
                 className={`absolute -left-[39px] top-1.5 size-3.5 rounded-full border-2 border-bg ${i === 0 ? "bg-gradient-accent" : "bg-muted/60"}`}
@@ -32,8 +32,8 @@ export function Experience() {
                   </li>
                 ))}
               </ul>
-            </li>
-          </Reveal>
+            </Reveal>
+          </li>
         ))}
       </ol>
 

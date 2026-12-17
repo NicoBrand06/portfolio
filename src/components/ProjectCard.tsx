@@ -52,7 +52,11 @@ export function ProjectCard({ project, art }: { project: Project; art?: ReactNod
         <div className="absolute inset-0 bg-card" aria-hidden="true" />
         <div
           className={`relative overflow-hidden ${
-            large ? "aspect-[16/10] md:aspect-auto md:flex-1" : project.size === "wide" ? "aspect-[16/9] md:aspect-[21/9]" : "aspect-[16/10]"
+            large
+              ? "aspect-[16/10] md:aspect-auto md:flex-1"
+              : project.size === "wide"
+                ? "aspect-[16/9] md:aspect-auto md:min-h-56 md:flex-1"
+                : "aspect-[16/10] md:aspect-auto md:min-h-40 md:flex-1"
           }`}
         >
           {art ? (

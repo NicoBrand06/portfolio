@@ -26,7 +26,7 @@ export function Work() {
 
       <Reveal className="mt-16">
         <h3 className="font-display text-2xl font-bold tracking-tight">Currently building</h3>
-        <ul className="mt-5 grid gap-4 md:grid-cols-3">
+        <ul className={`mt-5 grid gap-4 ${currentlyBuilding.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
           {currentlyBuilding.map((c) => (
             <li key={c.title} className="rounded-2xl border border-line bg-card p-5">
               <div className="flex items-center justify-between gap-3">

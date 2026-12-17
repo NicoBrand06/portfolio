@@ -9,7 +9,10 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/nicholas-brand-404115252",
   github: "https://github.com/NicoBrand06",
   resume: "/resume.pdf",
-  url: "https://nicobrand.com", // placeholder until a domain is picked
+  // Vercel sets this to the production domain at build time, so share links stay right after a rename.
+  url: process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "https://portfolio-flax-five-6bj22dqzfb.vercel.app",
 };
 
 export const nav = [

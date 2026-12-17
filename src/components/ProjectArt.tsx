@@ -2,34 +2,10 @@ import Image from "next/image";
 
 // Drawn covers for projects that don't have screenshots yet.
 
-export function RangeDayArt() {
-  return (
-    <div className="absolute inset-0 flex items-center justify-center gap-4 bg-[radial-gradient(circle_at_30%_20%,rgba(34,211,238,0.25),transparent_60%),linear-gradient(135deg,#0b1a2a,#0d2a22)] p-6">
-      <div className="w-40 rounded-2xl border border-white/10 bg-white/5 p-3 text-white backdrop-blur">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-cyan">Busyness</p>
-        <div className="mt-2 flex h-14 items-end gap-1" aria-hidden="true">
-          {[30, 45, 70, 90, 60, 40, 25].map((h, i) => (
-            <span key={i} className="flex-1 rounded-sm bg-gradient-to-t from-cyan to-lime" style={{ height: `${h}%` }} />
-          ))}
-        </div>
-      </div>
-      <div className="hidden w-44 space-y-2 sm:block" aria-hidden="true">
-        {["Book a session", "Upcoming events", "Reserve gear"].map((t) => (
-          <div key={t} className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-medium text-white/90">
-            {t}
-          </div>
-        ))}
-      </div>
-      <span className="absolute bottom-3 right-3 rounded-md bg-black/50 px-2 py-1 text-[11px] text-white/80">Screenshots soon</span>
-    </div>
-  );
-}
-
 export function BrutalBlendsArt() {
   return (
     <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(circle_at_70%_30%,rgba(239,68,68,0.35),transparent_55%),linear-gradient(135deg,#1a0d0a,#2a1208)]">
       <p className="font-display text-5xl font-bold uppercase tracking-tight text-white/90 sm:text-6xl">Brutal Blends</p>
-      <span className="absolute bottom-3 right-3 rounded-md bg-black/50 px-2 py-1 text-[11px] text-white/80">Product photos soon</span>
     </div>
   );
 }
@@ -37,7 +13,12 @@ export function BrutalBlendsArt() {
 export function LeanSixSigmaArt() {
   const steps = ["Define", "Measure", "Analyze", "Improve", "Control"];
   return (
-    <div className="absolute inset-0 flex items-center justify-center bg-[linear-gradient(135deg,#0f1624,#141b2e)] p-6">
+    <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 bg-[radial-gradient(circle_at_70%_20%,rgba(163,230,53,0.18),transparent_55%),linear-gradient(135deg,#0f1624,#141b2e)] p-6">
+      <p className="flex items-baseline gap-3 font-display font-bold tracking-tight text-white" aria-hidden="true">
+        <span className="text-3xl text-white/50 sm:text-4xl">55%</span>
+        <span className="text-xl text-white/40">→</span>
+        <span className="text-gradient text-5xl sm:text-6xl">95%</span>
+      </p>
       <ol className="flex flex-wrap items-center justify-center gap-2">
         {steps.map((s, i) => (
           <li key={s} className="flex items-center gap-2">
