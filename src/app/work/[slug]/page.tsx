@@ -34,7 +34,6 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
 
   return (
     <article className="relative isolate overflow-hidden">
-      <div aria-hidden="true" className="dot-grid absolute inset-x-0 top-0 -z-10 h-[36rem]" />
       <div className="mx-auto max-w-4xl px-5 pb-24 pt-10 sm:px-8 md:pt-16">
         <Link href="/#work" className="inline-flex items-center gap-2 text-sm text-muted transition hover:text-fg">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">

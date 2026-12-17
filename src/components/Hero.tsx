@@ -39,8 +39,7 @@ export function Hero() {
 
   return (
     <section className="relative isolate -mt-18 overflow-hidden pt-18">
-      {/* Background: dot grid, soft cyan glow, a few twinkles */}
-      <div aria-hidden="true" className="dot-grid absolute inset-0 -z-10" />
+      {/* Background: soft cyan glow */}
       <div
         aria-hidden="true"
         className="absolute -right-40 -top-24 -z-10 size-[44rem] rounded-full"
@@ -55,9 +54,6 @@ export function Hero() {
           background: "radial-gradient(circle, rgba(163,230,53,0.10) 0%, rgba(163,230,53,0) 60%)",
         }}
       />
-      <span aria-hidden="true" className="twinkle absolute left-[44%] top-[18%] size-1 rounded-full bg-cyan" />
-      <span aria-hidden="true" className="twinkle absolute left-[50%] top-[78%] size-1.5 rounded-full bg-lime [animation-delay:1s]" />
-      <span aria-hidden="true" className="twinkle absolute left-[9%] top-[88%] size-1 rounded-full bg-cyan [animation-delay:2s]" />
 
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-12 sm:px-8 md:pt-20 lg:grid-cols-[1.15fr_1fr] lg:gap-24 lg:pb-28">
         <motion.div variants={container} initial={reduce ? false : "hidden"} animate="show">
