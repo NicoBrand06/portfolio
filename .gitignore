@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# claudemap (dev tool, its deps are reinstalled by `npx @quinnaho/claudemap install`)
+.claude/**/node_modules/
